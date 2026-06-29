@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindBridge Chat – Gemini</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/chat.css" />
+  </head>
+  <body>
+    <div class="gradient-bg"></div>
+
+    <main class="chat-shell">
+      <aside class="history glass" aria-label="Chat history">
+        <div class="history-head">
+          <h2>Chats</h2>
+          <button id="newChat" class="pill">New</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </aside>
+      <header class="chat-header glass">
+        <div class="brand">
+          <div class="bot-logo">🤖</div>
+          <div class="brand-text">
+            <h1>MindBridge Chat</h1>
+            <p>Powered by Google Gemini</p>
+          </div>
+        </div>
+        <div class="status">
+          <span class="dot"></span>
+          <span>Online</span>
+        </div>
+      </header>
+
+      <section id="messages" class="messages glass" aria-live="polite"></section>
+      <div class="toolbar glass">
+        <button id="deleteChat" class="danger">Delete chat</button>
+      </div>
+
+      <footer class="composer glass">
+        <div class="textarea-wrap">
+          <textarea id="input" rows="1" placeholder="Message MindBridge… (Shift+Enter for newline)" autocomplete="off"></textarea>
+          <div id="typing" class="typing hidden" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <button id="send" class="send" aria-label="Send message">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 12L20 4L12 20L11 13L4 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </footer>
+    </main>
+
+    <template id="tpl-user">
+      <div class="bubble user">
+        <div class="avatar">🙋‍♂️</div>
+        <div class="content"></div>
+      </div>
+    </template>
+    <template id="tpl-bot">
+      <div class="bubble bot">
+        <div class="avatar">🤖</div>
+        <div class="content"></div>
+      </div>
+    </template>
+
+    <script src="/chat.js"></script>
+  </body>
+  </html>
+
